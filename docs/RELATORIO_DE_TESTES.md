@@ -52,3 +52,11 @@ Na execução registrada, o programa de testes informou 31 verificações aprova
 - Os dados ficam somente em memória e são perdidos ao encerrar a aplicação.
 - A BST não realiza balanceamento automático.
 - A captura não identifica individualmente cinco das 31 verificações aprovadas.
+
+## 7. Evidências visuais
+
+### Interface gráfica
+![Interface do sistema](interface-sistema.png.webp)
+
+### Execução dos testes automatizados
+![Execução dos testes automatizados](testes-automatizados.png.webp)
