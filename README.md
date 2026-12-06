@@ -1,44 +1,75 @@
 # Sistema de Gerenciamento de Produtos — Árvore Binária de Busca (BST)
 
-Projeto acadêmico da disciplina Estrutura de Dados 2. O código implementa manualmente uma Árvore Binária de Busca, usando o código inteiro do produto como chave, e oferece uma interface desktop em Java Swing.
+Projeto acadêmico da disciplina Estrutura de Dados 2. O sistema permite gerenciar produtos por meio de uma Árvore Binária de Busca (BST) implementada manualmente em Java, com interface gráfica desktop desenvolvida em Swing.
 
-## Requisitos
-- JDK 17 ou superior.
+## Integrantes
+- Gabriel Moreira Silva
+- Thiago Oliveira Rodrigues
+- Eliaquim Anselmo Dias
+
+## Tecnologias e requisitos
+- Java JDK 17 ou superior.
+- Java Swing para a interface gráfica.
 - Não utiliza bibliotecas externas.
 
-## Como executar
-1. Abra a pasta do projeto em uma IDE Java (IntelliJ IDEA, Eclipse ou VS Code com suporte Java).
-2. Localize `src/main/java/br/com/bstprodutos/Main.java`.
-3. Execute a classe `Main`.
+## Como executar pela IDE
+1. Instale o JDK 17 ou superior.
+2. Abra a pasta do projeto em uma IDE Java (IntelliJ IDEA, Eclipse ou VS Code com suporte Java).
+3. Localize `src/main/java/br/com/bstprodutos/Main.java`.
+4. Execute a classe `Main`.
 
-Pelo terminal, a partir da pasta do projeto:
+## Como compilar e executar pelo terminal
+Execute os comandos a partir da pasta raiz do repositório.
 
 ```bash
 javac -encoding UTF-8 -d out src/main/java/br/com/bstprodutos/model/Produto.java src/main/java/br/com/bstprodutos/estrutura/ArvoreBST.java src/main/java/br/com/bstprodutos/ui/TelaPrincipal.java src/main/java/br/com/bstprodutos/Main.java
 java -cp out br.com.bstprodutos.Main
 ```
 
+No Windows, se o terminal informar que `javac` não foi encontrado, verifique se o JDK está instalado e configurado no PATH.
+
 ## Funcionalidades
-- Cadastro de produto com código, nome e preço.
+- Cadastro de produtos com código, nome e preço.
 - Busca e remoção pelo código.
 - Listagem em ordem crescente.
 - Percursos pré-ordem, em-ordem e pós-ordem.
 - Consulta do menor e do maior código.
-- Consulta da altura.
+- Consulta da altura da árvore.
 - Visualização hierárquica da árvore.
-- Validação de campos, preços negativos e códigos duplicados.
+- Validação de entradas e rejeição de códigos duplicados.
 
-## Organização
-- `model/Produto.java`: entidade Produto.
-- `estrutura/ArvoreBST.java`: implementação manual da BST e seus algoritmos.
-- `ui/TelaPrincipal.java`: interface gráfica Swing.
-- `Main.java`: inicialização da aplicação.
+## Organização do repositório
+```text
+src/main/java/br/com/bstprodutos/
+├── Main.java
+├── estrutura/ArvoreBST.java
+├── model/Produto.java
+└── ui/TelaPrincipal.java
+
+docs/
+├── ARQUITETURA_E_ALGORITMOS.md
+├── REGRAS_E_CASOS_DE_USO.md
+└── RELATORIO_DE_TESTES.md
+
+README.md
+DOCUMENTACAO.md
+```
+
+## Documentação
+- [Documentação principal: requisitos, manual e plano de testes](DOCUMENTACAO.md)
+- [Arquitetura e algoritmos da BST](docs/ARQUITETURA_E_ALGORITMOS.md)
+- [Regras de negócio e casos de uso](docs/REGRAS_E_CASOS_DE_USO.md)
+- [Relatório da execução dos testes](docs/RELATORIO_DE_TESTES.md)
 
 ## Regra da BST
-Para cada nó, os códigos da subárvore esquerda são menores que o código do nó, e os códigos da subárvore direita são maiores. Códigos duplicados não são aceitos.
+Para cada nó, os códigos da subárvore esquerda são menores que o código do nó e os códigos da subárvore direita são maiores. Códigos duplicados não são aceitos.
+
+## Limitações conhecidas
+- Os produtos são mantidos somente na memória durante a execução. Ao fechar o programa, os cadastros são perdidos.
+- A árvore não realiza balanceamento automático. Assim, inserção, busca e remoção têm custo O(h), podendo chegar a O(n) no pior caso.
+
+## Testes
+O grupo registrou uma execução do arquivo `EXECUTAR_TESTES.bat` com 31 verificações aprovadas. O relatório complementar informa quais descrições estavam legíveis na captura da execução e registra essa limitação.
 
 ## Versionamento
-O repositório deve ser criado no GitHub ou GitLab. Cada integrante deve realizar commits próprios em código, documentação ou testes. Não compartilhem a mesma conta para registrar os commits.
-
-## Observação
-Os dados são mantidos em memória durante a execução. Ao fechar o programa, os cadastros são perdidos. Persistência em arquivo ou banco de dados não faz parte dos requisitos mínimos descritos no enunciado.
+Cada integrante deve realizar e registrar suas próprias contribuições usando sua conta individual do GitHub. O histórico de commits deve refletir as alterações efetivamente realizadas por cada pessoa.
