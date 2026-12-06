@@ -173,4 +173,38 @@ public class ArvoreBST {
         if (temEsquerda) representarRecursivo(no.esquerda, prefixo + (ultimo ? "    " : "│   "), !temDireita, sb);
         if (temDireita) representarRecursivo(no.direita, prefixo + (ultimo ? "    " : "│   "), true, sb);
     }
+
+    /** Dados públicos e somente de leitura para desenhar a árvore na interface. */
+    public static class NoVisual {
+        public final int codigo;
+        public final String nome;
+        public final Integer codigoPai;
+        public final int profundidade;
+        public final int ordemEmOrdem;
+
+        public NoVisual(int codigo, String nome, Integer codigoPai, int profundidade, int ordemEmOrdem) {
+            this.codigo = codigo;
+            this.nome = nome;
+            this.codigoPai = codigoPai;
+            this.profundidade = profundidade;
+            this.ordemEmOrdem = ordemEmOrdem;
+        }
+    }
+
+    public List<NoVisual> obterNosVisualizacao() {
+        List<NoVisual> nos = new ArrayList<>();
+        int[] posicao = {0};
+        coletarNos(raiz, null, 0, nos, posicao);
+        return nos;
+    }
+
+    private void coletarNos(No no, Integer codigoPai, int profundidade,
+                            List<NoVisual> nos, int[] posicao) {
+        if (no == null) return;
+        coletarNos(no.esquerda, no.produto.getCodigo(), profundidade + 1, nos, posicao);
+        nos.add(new NoVisual(no.produto.getCodigo(), no.produto.getNome(),
+                codigoPai, profundidade, posicao[0]++));
+        coletarNos(no.direita, no.produto.getCodigo(), profundidade + 1, nos, posicao);
+    }
+
 }

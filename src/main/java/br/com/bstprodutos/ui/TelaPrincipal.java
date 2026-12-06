@@ -8,6 +8,9 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.text.NumberFormat;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Locale;
 
 public class TelaPrincipal extends JFrame {
@@ -20,7 +23,7 @@ public class TelaPrincipal extends JFrame {
         @Override public boolean isCellEditable(int row, int column) { return false; }
     };
     private final JTable tabela = new JTable(modelo);
-    private final JTextArea areaArvore = new JTextArea(12, 28);
+    private final PainelArvore areaArvore = new PainelArvore();
     private final JLabel status = new JLabel("Informe os dados para cadastrar um produto.");
 
     public TelaPrincipal() {
@@ -96,8 +99,7 @@ public class TelaPrincipal extends JFrame {
         JPanel direita = new JPanel(new BorderLayout(6, 6));
         direita.setBorder(BorderFactory.createTitledBorder("Visualização hierárquica da BST"));
         centro.add(direita);
-        areaArvore.setEditable(false);
-        areaArvore.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
+        areaArvore.setBackground(Color.WHITE);
         direita.add(new JScrollPane(areaArvore), BorderLayout.CENTER);
 
         status.setBorder(BorderFactory.createEmptyBorder(5, 2, 0, 2));
@@ -196,7 +198,7 @@ public class TelaPrincipal extends JFrame {
         for (Produto p : arvore.emOrdem()) {
             modelo.addRow(new Object[]{p.getCodigo(), p.getNome(), nf.format(p.getPreco())});
         }
-        areaArvore.setText(arvore.representarArvore());
+        areaArvore.setNos(arvore.obterNosVisualizacao());
     }
 
     private void limparCampos() {
@@ -210,4 +212,94 @@ public class TelaPrincipal extends JFrame {
         status.setText("Erro: " + mensagem);
         JOptionPane.showMessageDialog(this, mensagem, "Entrada inválida", JOptionPane.WARNING_MESSAGE);
     }
+
+    /** Painel que desenha os nós e as ligações da BST, sem alterar sua lógica. */
+    private static class PainelArvore extends JPanel {
+        private List<ArvoreBST.NoVisual> nos = new ArrayList<>();
+        private final int raio = 23;
+        private final int espacamentoX = 76;
+        private final int espacamentoY = 92;
+        private final int margem = 45;
+
+        PainelArvore() {
+            setBackground(Color.WHITE);
+            setPreferredSize(new Dimension(650, 430));
+        }
+
+        void setNos(List<ArvoreBST.NoVisual> novosNos) {
+            nos = new ArrayList<>(novosNos);
+            int largura = Math.max(650, margem * 2 + Math.max(1, nos.size()) * espacamentoX);
+            int altura = Math.max(430, margem * 2 + (arvoreAltura() + 1) * espacamentoY);
+            setPreferredSize(new Dimension(largura, altura));
+            revalidate();
+            repaint();
+        }
+
+        private int arvoreAltura() {
+            int maior = 0;
+            for (ArvoreBST.NoVisual no : nos) maior = Math.max(maior, no.profundidade);
+            return maior;
+        }
+
+        private Point ponto(ArvoreBST.NoVisual no) {
+            int total = Math.max(1, nos.size());
+            int x = margem + (no.ordemEmOrdem + 1) * Math.max(espacamentoX, (getWidth() - 2*margem)/(total+1));
+            int y = margem + raio + no.profundidade * espacamentoY;
+            return new Point(x, y);
+        }
+
+        @Override protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            if (nos.isEmpty()) {
+                g2.setColor(new Color(120, 130, 145));
+                String msg = "Árvore vazia — cadastre um produto para começar";
+                FontMetrics fm = g2.getFontMetrics();
+                g2.drawString(msg, Math.max(15, (getWidth()-fm.stringWidth(msg))/2), getHeight()/2);
+                g2.dispose();
+                return;
+            }
+
+            Map<Integer, ArvoreBST.NoVisual> porCodigo = new HashMap<>();
+            for (ArvoreBST.NoVisual no : nos) porCodigo.put(no.codigo, no);
+
+            // Desenha primeiro as conexões para que fiquem atrás dos nós.
+            g2.setStroke(new BasicStroke(2.0f));
+            g2.setColor(new Color(150, 164, 180));
+            for (ArvoreBST.NoVisual no : nos) {
+                if (no.codigoPai != null) {
+                    ArvoreBST.NoVisual pai = porCodigo.get(no.codigoPai);
+                    if (pai != null) {
+                        Point a = ponto(pai), b = ponto(no);
+                        g2.drawLine(a.x, a.y, b.x, b.y);
+                    }
+                }
+            }
+
+            for (ArvoreBST.NoVisual no : nos) {
+                Point p = ponto(no);
+                g2.setColor(new Color(36, 112, 190));
+                g2.fillOval(p.x-raio, p.y-raio, raio*2, raio*2);
+                g2.setColor(new Color(20, 76, 135));
+                g2.setStroke(new BasicStroke(1.5f));
+                g2.drawOval(p.x-raio, p.y-raio, raio*2, raio*2);
+                g2.setColor(Color.WHITE);
+                g2.setFont(new Font("SansSerif", Font.BOLD, 14));
+                String codigo = String.valueOf(no.codigo);
+                FontMetrics fm = g2.getFontMetrics();
+                g2.drawString(codigo, p.x-fm.stringWidth(codigo)/2, p.y+5);
+
+                g2.setColor(new Color(55, 65, 80));
+                g2.setFont(new Font("SansSerif", Font.PLAIN, 12));
+                String nome = no.nome;
+                int max = 15;
+                if (nome.length() > max) nome = nome.substring(0, max-1) + "…";
+                fm = g2.getFontMetrics();
+                g2.drawString(nome, p.x-fm.stringWidth(nome)/2, p.y+raio+17);
+            }
+            g2.dispose();
+        }
+    }
+
 }
