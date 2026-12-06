@@ -73,3 +73,15 @@ O grupo registrou uma execução do arquivo `EXECUTAR_TESTES.bat` com 31 verific
 
 ## Versionamento
 Cada integrante deve realizar e registrar suas próprias contribuições usando sua conta individual do GitHub. O histórico de commits deve refletir as alterações efetivamente realizadas por cada pessoa.
+
+## Evidências do funcionamento
+
+### Interface gráfica
+A captura abaixo mostra a tela principal, os campos de cadastro, as operações disponíveis, a tabela de produtos e a representação visual da BST.
+
+![Interface do sistema](docs/interface-sistema.png.webp)
+
+### Testes automatizados
+A captura abaixo registra a execução dos testes automatizados, com 31 verificações aprovadas.
+
+![Resultado dos testes automatizados](docs/testes-automatizados.png.webp)
